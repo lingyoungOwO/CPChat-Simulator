@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <link rel="icon" type="image/png" href="logo.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>聊天室截圖模擬器</title>
@@ -16,7 +15,7 @@
     }
 
     body {
-      background-color: #1a1622;
+      background-color: #1e1824;
       color: #f4ecf6;
       margin: 0;
       padding: 0;
@@ -24,7 +23,7 @@
     }
 
     .top-tab-btn {
-      background: linear-gradient(180deg, #3c314b 0%, #2c2338 100%);
+      background: linear-gradient(180deg, #3c314b 0%, #2c2333 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #efe5f3;
       transition: all 0.18s ease;
@@ -35,21 +34,21 @@
     }
 
     .top-tab-btn.active {
-      background: linear-gradient(180deg, #a6687f 0%, #8c5266 100%);
+      background: linear-gradient(180deg, #a6687f 0%, #8c5a6c 100%);
       border: 1px solid rgba(255, 224, 236, 0.45);
-      box-shadow: 0 4px 14px rgba(140, 82, 102, 0.42);
+      box-shadow: 0 4px 14px rgba(140, 90, 108, 0.42);
       color: #ffffff;
     }
 
     .plum-card {
-      background-color: #251f30;
+      background-color: #2c2333;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 18px;
-      box-shadow: 0 12px 32px rgba(10, 7, 15, 0.4);
+      box-shadow: 0 12px 32px rgba(10, 7, 15, 0.42);
     }
 
     .plum-input {
-      background-color: #1a1622;
+      background-color: #1e1824;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       color: #f5eef7;
@@ -75,7 +74,7 @@
     }
 
     .plum-primary-btn {
-      background: linear-gradient(180deg, #a06379 0%, #8c5266 100%);
+      background: linear-gradient(180deg, #a0687d 0%, #8c5a6c 100%);
       border: 1px solid rgba(255, 220, 234, 0.28);
       color: #ffffff;
       border-radius: 10px;
@@ -181,7 +180,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 18px 44px rgba(8, 4, 11, 0.55);
-      background-color: #16121d;
+      background-color: #1c1622;
     }
 
     /* 棋盤格透明底預覽 */
@@ -320,7 +319,7 @@
         </div>
 
         <!-- 通話紀錄前方圖示選擇與輸入範例備註 -->
-        <div id="msg-call-options" class="hidden space-y-2 bg-[#1a1622] border border-white/10 rounded-xl p-3">
+        <div id="msg-call-options" class="hidden space-y-2 bg-[#1e1824] border border-white/10 rounded-xl p-3">
           <div>
             <label class="block text-xs font-medium text-[#e1d3e6] mb-1">通話紀錄前方圖示</label>
             <select id="msg-call-icon" class="plum-input w-full px-3 py-2 text-xs cursor-pointer">
@@ -383,7 +382,7 @@
         </div>
 
         <!-- 訊息回覆貼圖 (表情回應) 與 已讀設定 -->
-        <div id="msg-extras-group" class="grid grid-cols-2 gap-3 items-end bg-[#1a1622] border border-white/10 rounded-xl p-3">
+        <div id="msg-extras-group" class="grid grid-cols-2 gap-3 items-end bg-[#1e1824] border border-white/10 rounded-xl p-3">
           <div>
             <label class="block text-xs font-medium text-[#e1d3e6] mb-1.5">訊息回覆貼圖 (表情回應)</label>
             <select id="msg-reaction" class="plum-input w-full px-3 py-2 text-xs cursor-pointer">
@@ -396,7 +395,7 @@
           </div>
           <div id="msg-read-wrapper" class="pb-1">
             <label class="flex items-center gap-2 text-xs font-medium text-[#f4ecf6] cursor-pointer select-none">
-              <input id="msg-is-read" type="checkbox" class="w-4 h-4 rounded accent-[#8c5266] cursor-pointer" />
+              <input id="msg-is-read" type="checkbox" class="w-4 h-4 rounded accent-[#8c5a6c] cursor-pointer" />
               <span>顯示「已讀」</span>
             </label>
             <p class="text-[10px] text-[#a593ac] mt-1 leading-tight">勾選後前方我方訊息會一併標示已讀</p>
@@ -487,18 +486,29 @@
           <input id="range-bg-dim" type="range" min="0" max="75" value="0" oninput="updateAppearanceState()" class="plum-slider" />
         </div>
 
+        <!-- 新增：上下介面顏色 (含自動明暗對比辨識) -->
+        <div>
+          <label class="block text-xs font-medium text-[#e1d3e6] mb-1.5">上下介面顏色 (文字與圖示自動明暗辨識)</label>
+          <div class="flex items-center gap-3">
+            <input id="color-bar-bg" type="color" value="#1c1622" oninput="updateAppearanceState()" class="color-pill-input" />
+            <span id="label-bar-bg" class="text-xs text-[#a593ac] font-mono">#1C1622</span>
+          </div>
+        </div>
+
         <div class="grid grid-cols-2 gap-4 pt-1">
           <div>
             <label class="block text-xs font-medium text-[#e1d3e6] mb-1.5">對方訊息框顏色</label>
             <div class="flex items-center gap-2">
-              <input id="color-other-bubble" type="color" value="#6d4354" oninput="updateAppearanceState()" class="color-pill-input" />
+              <input id="color-other-bubble" type="color" value="#434463" oninput="updateAppearanceState()" class="color-pill-input" />
+              <span id="label-other-bubble" class="text-xs text-[#a593ac] font-mono">#434463</span>
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-medium text-[#e1d3e6] mb-1.5">我的訊息框顏色</label>
             <div class="flex items-center gap-2">
-              <input id="color-my-bubble" type="color" value="#3f3b54" oninput="updateAppearanceState()" class="color-pill-input" />
+              <input id="color-my-bubble" type="color" value="#633d4f" oninput="updateAppearanceState()" class="color-pill-input" />
+              <span id="label-my-bubble" class="text-xs text-[#a593ac] font-mono">#633D4F</span>
             </div>
           </div>
         </div>
@@ -509,6 +519,13 @@
             <span id="label-bubble-radius" class="text-[#a593ac]">16px</span>
           </div>
           <input id="range-bubble-radius" type="range" min="4" max="24" value="16" oninput="updateAppearanceState()" class="plum-slider" />
+        </div>
+
+        <!-- 外觀重製按鈕（靠右下角對齊） -->
+        <div class="flex justify-end pt-2 border-t border-white/10">
+          <button type="button" onclick="resetAppearanceToDefault()" class="plum-sub-btn px-4 py-2 text-xs font-medium text-[#f4dce7] flex items-center gap-1.5 cursor-pointer">
+            <span>↺</span><span>外觀重製</span>
+          </button>
         </div>
       </div>
 
@@ -537,15 +554,15 @@
 
         <div class="space-y-2.5 pt-1">
           <label class="flex items-center gap-2.5 text-sm text-[#f4ecf6] cursor-pointer select-none">
-            <input id="chk-show-header" type="checkbox" checked onchange="renderChatPreview()" class="w-4 h-4 rounded accent-[#8c5266] cursor-pointer" />
+            <input id="chk-show-header" type="checkbox" checked onchange="renderChatPreview()" class="w-4 h-4 rounded accent-[#8c5a6c] cursor-pointer" />
             <span>顯示頂部人物資料與便利貼</span>
           </label>
           <label class="flex items-center gap-2.5 text-sm text-[#f4ecf6] cursor-pointer select-none">
-            <input id="chk-show-time" type="checkbox" checked onchange="renderChatPreview()" class="w-4 h-4 rounded accent-[#8c5266] cursor-pointer" />
+            <input id="chk-show-time" type="checkbox" checked onchange="renderChatPreview()" class="w-4 h-4 rounded accent-[#8c5a6c] cursor-pointer" />
             <span>顯示訊息時間 (自動依背景明暗調整黑白字色)</span>
           </label>
           <label class="flex items-center gap-2.5 text-sm text-[#f4ecf6] cursor-pointer select-none">
-            <input id="chk-show-footer" type="checkbox" checked onchange="renderChatPreview()" class="w-4 h-4 rounded accent-[#8c5266] cursor-pointer" />
+            <input id="chk-show-footer" type="checkbox" checked onchange="renderChatPreview()" class="w-4 h-4 rounded accent-[#8c5a6c] cursor-pointer" />
             <span>顯示底部功能列</span>
           </label>
         </div>
@@ -575,7 +592,7 @@
       </div>
 
       <p class="w-full max-w-[390px] mt-2.5 px-1 text-xs text-[#9e8ca5]">
-        預覽與最終匯出畫面 100% 同步；對話超長時背景自動垂直複製延伸。
+        預覽與最終匯出畫面大致相同，偶爾略有出入；對話略長時背景自動垂直複製延伸
       </p>
     </div>
 
@@ -630,28 +647,31 @@
   </div>
 
   <!-- 輕量提示氣泡 (Toast) -->
-  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#251f30] text-white border border-white/20 px-4 py-2.5 rounded-full text-xs font-medium shadow-2xl">
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#2c2333] text-white border border-white/20 px-4 py-2.5 rounded-full text-xs font-medium shadow-2xl">
   </div>
 
   <script>
     // ==========================================
     // 1. 狀態初始化與 LocalStorage 持久化
     // ==========================================
-    const STORAGE_KEY = 'plum_chat_simulator_v5';
+    const STORAGE_KEY = 'plum_chat_simulator_v6';
+
+    const DEFAULT_APPEARANCE = {
+      chatBgColor: '#221c2b',
+      bgFit: 'contain',
+      bgDim: 0,
+      barColor: '#1c1622',
+      otherBubbleColor: '#434463',
+      myBubbleColor: '#633d4f',
+      bubbleRadius: 16
+    };
 
     const defaultState = {
       character: {
         name: '角色暱稱',
         note: ''
       },
-      appearance: {
-        chatBgColor: '#221c2b',
-        bgFit: 'contain',
-        bgDim: 0,
-        otherBubbleColor: '#6d4354',
-        myBubbleColor: '#3f3b54',
-        bubbleRadius: 16
-      },
+      appearance: { ...DEFAULT_APPEARANCE },
       images: {
         charAvatar: null,
         myAvatar: null,
@@ -684,7 +704,7 @@
             name: parsed.character?.name ?? defaultState.character.name,
             note: (parsed.character?.note ?? '').slice(0, 20)
           },
-          appearance: { ...defaultState.appearance, ...(parsed.appearance || {}) },
+          appearance: { ...DEFAULT_APPEARANCE, ...(parsed.appearance || {}) },
           images: { ...defaultState.images, ...(parsed.images || {}) },
           messages: Array.isArray(parsed.messages) ? parsed.messages : []
         };
@@ -714,7 +734,74 @@
     }
 
     // ==========================================
-    // 2. 共用離線畫布頭像裁切渲染函式（預覽與匯出 100% 同步）
+    // 2. 色彩明暗對比智慧計算 (0.299*R + 0.587*G + 0.114*B > 155)
+    // ==========================================
+    function getHexLuminance255(hex) {
+      const clean = (hex || '#1c1622').replace('#', '');
+      if (clean.length !== 6) return 30;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return 0.299 * r + 0.587 * g + 0.114 * b;
+    }
+
+    function isLightHex(hex) {
+      return getHexLuminance255(hex) > 155;
+    }
+
+    function getBarThemeTokens(barHex) {
+      const light = isLightHex(barHex);
+      return {
+        isLight: light,
+        barBg: barHex || '#1c1622',
+        primaryColor: light ? '#2e2a35' : '#ffffff',
+        secondaryColor: light ? 'rgba(46, 42, 53, 0.65)' : '#d6c8dc',
+        mutedText: light ? 'rgba(46, 42, 53, 0.65)' : '#8e7e94',
+        noteBg: light ? 'rgba(46, 42, 53, 0.08)' : 'rgba(255, 255, 255, 0.09)',
+        noteBorder: light ? 'rgba(46, 42, 53, 0.24)' : 'rgba(255, 255, 255, 0.18)',
+        noteText: light ? '#2e2a35' : '#e1d3e6',
+        notePlaceholder: light ? 'rgba(46, 42, 53, 0.65)' : '#85748c',
+        inputBg: light ? 'rgba(46, 42, 53, 0.08)' : 'rgba(255, 255, 255, 0.10)',
+        inputBorder: light ? 'rgba(46, 42, 53, 0.20)' : 'transparent',
+        dividerBorder: light ? 'rgba(46, 42, 53, 0.12)' : 'rgba(255, 255, 255, 0.06)'
+      };
+    }
+
+    function getBubbleThemeTokens(bubbleHex) {
+      const light = isLightHex(bubbleHex);
+      return {
+        isLight: light,
+        bg: bubbleHex,
+        textColor: light ? '#2a2530' : '#ffffff',
+        subTextColor: light ? 'rgba(42, 37, 48, 0.72)' : 'rgba(255, 255, 255, 0.76)',
+        dividerColor: light ? 'rgba(42, 37, 48, 0.20)' : 'rgba(255, 255, 255, 0.22)'
+      };
+    }
+
+    function getSystemPillTheme() {
+      const isBgLight = (cachedBgLuminance * 255) > 155;
+      if (isBgLight) {
+        return {
+          isLightBg: true,
+          bg: 'rgba(255, 255, 255, 0.62)',
+          text: '#2a2530',
+          border: 'rgba(0, 0, 0, 0.08)'
+        };
+      }
+      return {
+        isLightBg: false,
+        bg: 'rgba(20, 16, 26, 0.58)',
+        text: '#f2eef5',
+        border: 'transparent'
+      };
+    }
+
+    function getAdaptiveTimestampColor() {
+      return (cachedBgLuminance * 255) > 155 ? '#1a1622' : '#ffffff';
+    }
+
+    // ==========================================
+    // 3. 共用離線畫布頭像裁切渲染函式
     // ==========================================
     function loadImageElement(src) {
       return new Promise((resolve) => {
@@ -767,7 +854,7 @@
     }
 
     // ==========================================
-    // 3. 圖片透明去背偵測與明暗智慧分析引擎
+    // 4. 圖片透明去背偵測與明暗智慧分析引擎
     // ==========================================
     function analyzeImageAlphaAndLuminance(src) {
       return new Promise((resolve) => {
@@ -829,15 +916,6 @@
       });
     }
 
-    function hexToLuminance(hex) {
-      const clean = (hex || '#221c2b').replace('#', '');
-      if (clean.length !== 6) return 0.2;
-      const r = parseInt(clean.slice(0, 2), 16) / 255;
-      const g = parseInt(clean.slice(2, 4), 16) / 255;
-      const b = parseInt(clean.slice(4, 6), 16) / 255;
-      return 0.299 * r + 0.587 * g + 0.114 * b;
-    }
-
     async function refreshBackgroundLuminance() {
       const dimFactor = 1 - (Number(state.appearance.bgDim || 0) / 100);
       if (state.images.bgImage && state.images.bgImage.src) {
@@ -849,16 +927,12 @@
           cachedBgLuminance = info.avgTotalLum * dimFactor;
         }
       } else {
-        cachedBgLuminance = hexToLuminance(state.appearance.chatBgColor) * dimFactor;
+        cachedBgLuminance = (getHexLuminance255(state.appearance.chatBgColor) / 255) * dimFactor;
       }
     }
 
-    function getAdaptiveTimestampColor() {
-      return cachedBgLuminance > 0.52 ? '#1a1622' : '#ffffff';
-    }
-
     // ==========================================
-    // 4. 統一向量圖示庫（確保預覽與 1170px Canvas 輸出完全一致）
+    // 5. 統一向量圖示庫（預覽與 1170px Canvas 輸出完全一致）
     // ==========================================
     const ICON_PATHS = {
       backChevron: 'M15 18L9 12L15 6',
@@ -873,7 +947,6 @@
       sendPlane: 'M2.01 21L23 12 2.01 3 2 10l15 2-15 2z'
     };
 
-    // 柔和風格化表情回應徽章（HTML 與 Canvas 共用設計語言，淡灰細框 + 柔和色調，OK / ❓ / ❗ 視覺份量比照愛心基準）
     function buildReactionBadgeHTML(reactionType) {
       if (!reactionType) return '';
       let innerSvg = '';
@@ -1005,7 +1078,7 @@
     }
 
     // ==========================================
-    // 5. 分頁切換與表單同步
+    // 6. 分頁切換、表單同步與外觀重製
     // ==========================================
     function switchTab(tabName) {
       const tabs = ['character', 'dialogue', 'appearance', 'export'];
@@ -1024,7 +1097,7 @@
       if (tabName === 'dialogue') {
         populateReplyTargetSelect();
       } else if (tabName === 'export') {
-        populateExportRangeSelects();
+        populateExportRangeSelects(true);
       }
     }
 
@@ -1043,8 +1116,12 @@
       document.getElementById('select-bg-fit').value = state.appearance.bgFit || 'contain';
       document.getElementById('range-bg-dim').value = state.appearance.bgDim || 0;
       document.getElementById('label-bg-dim').textContent = `${state.appearance.bgDim || 0}%`;
+      document.getElementById('color-bar-bg').value = state.appearance.barColor || '#1c1622';
+      document.getElementById('label-bar-bg').textContent = (state.appearance.barColor || '#1c1622').toUpperCase();
       document.getElementById('color-other-bubble').value = state.appearance.otherBubbleColor;
+      document.getElementById('label-other-bubble').textContent = state.appearance.otherBubbleColor.toUpperCase();
       document.getElementById('color-my-bubble').value = state.appearance.myBubbleColor;
+      document.getElementById('label-my-bubble').textContent = state.appearance.myBubbleColor.toUpperCase();
       document.getElementById('range-bubble-radius').value = state.appearance.bubbleRadius;
       document.getElementById('label-bubble-radius').textContent = `${state.appearance.bubbleRadius}px`;
     }
@@ -1096,8 +1173,12 @@
       state.appearance.bgFit = document.getElementById('select-bg-fit').value;
       state.appearance.bgDim = Number(document.getElementById('range-bg-dim').value);
       document.getElementById('label-bg-dim').textContent = `${state.appearance.bgDim}%`;
+      state.appearance.barColor = document.getElementById('color-bar-bg').value;
+      document.getElementById('label-bar-bg').textContent = state.appearance.barColor.toUpperCase();
       state.appearance.otherBubbleColor = document.getElementById('color-other-bubble').value;
+      document.getElementById('label-other-bubble').textContent = state.appearance.otherBubbleColor.toUpperCase();
       state.appearance.myBubbleColor = document.getElementById('color-my-bubble').value;
+      document.getElementById('label-my-bubble').textContent = state.appearance.myBubbleColor.toUpperCase();
       state.appearance.bubbleRadius = Number(document.getElementById('range-bubble-radius').value);
       document.getElementById('label-bubble-radius').textContent = `${state.appearance.bubbleRadius}px`;
 
@@ -1106,8 +1187,18 @@
       renderChatPreview();
     }
 
+    async function resetAppearanceToDefault() {
+      state.appearance = { ...DEFAULT_APPEARANCE };
+      state.images.bgImage = null;
+      await refreshBackgroundLuminance();
+      saveState();
+      syncInputsFromState();
+      renderChatPreview();
+      showToast('已重製聊天室外觀回預設配色');
+    }
+
     // ==========================================
-    // 6. 圖片上傳、壓縮與獨立取景編輯器
+    // 7. 圖片上傳、壓縮與獨立取景編輯器
     // ==========================================
     function compressImageFile(file, maxDim = 1200) {
       return new Promise((resolve, reject) => {
@@ -1212,7 +1303,7 @@
         stage.style.width = '234px';
         stage.style.height = '330px';
         stage.style.borderRadius = '18px';
-        stage.style.backgroundColor = state.appearance.chatBgColor || '#16121d';
+        stage.style.backgroundColor = state.appearance.chatBgColor || '#1c1622';
       } else {
         stage.style.width = '220px';
         stage.style.height = '220px';
@@ -1360,7 +1451,7 @@
     })();
 
     // ==========================================
-    // 7. 對話管理（嚴格時間排序 + 系統旁白限定文字 + 已讀連動 + 表情回應 + 指定回覆）
+    // 8. 對話管理
     // ==========================================
     function sortMessagesByTimestamp(msgList) {
       return [...msgList].sort((a, b) => {
@@ -1421,7 +1512,6 @@
       const typeSelect = document.getElementById('msg-type');
       const prevType = typeSelect.value;
 
-      // 系統旁白只保留「文字訊息」，雙方對話保留全部 6 種訊息類型
       if (sender === 'system') {
         typeSelect.innerHTML = `<option value="text">文字訊息</option>`;
         typeSelect.value = 'text';
@@ -1612,7 +1702,7 @@
       saveState();
       resetMessageForm();
       renderDialogueList();
-      populateExportRangeSelects();
+      populateExportRangeSelects(true);
       renderChatPreview();
     }
 
@@ -1685,7 +1775,7 @@
       saveState();
       populateReplyTargetSelect();
       renderDialogueList();
-      populateExportRangeSelects();
+      populateExportRangeSelects(true);
       renderChatPreview();
       showToast('已刪除該則對話');
     }
@@ -1703,7 +1793,7 @@
       saveState();
       populateReplyTargetSelect();
       renderDialogueList();
-      populateExportRangeSelects();
+      populateExportRangeSelects(true);
       renderChatPreview();
     }
 
@@ -1713,7 +1803,7 @@
       resetMessageForm();
       saveState();
       renderDialogueList();
-      populateExportRangeSelects();
+      populateExportRangeSelects(true);
       renderChatPreview();
       showToast('已清空所有對話紀錄');
     }
@@ -1731,7 +1821,7 @@
       saveState();
       populateReplyTargetSelect();
       renderDialogueList();
-      populateExportRangeSelects();
+      populateExportRangeSelects(true);
       renderChatPreview();
       showToast('已載入範例對話劇本');
     }
@@ -1747,9 +1837,9 @@
 
       container.innerHTML = state.messages.map((m, idx) => {
         const senderTag = m.sender === 'me'
-          ? '<span class="px-1.5 py-0.5 rounded bg-[#3f3b54] text-[10px] text-white">我</span>'
+          ? '<span class="px-1.5 py-0.5 rounded bg-[#633d4f] text-[10px] text-white">我</span>'
           : m.sender === 'other'
-          ? '<span class="px-1.5 py-0.5 rounded bg-[#6d4354] text-[10px] text-white">對方</span>'
+          ? '<span class="px-1.5 py-0.5 rounded bg-[#434463] text-[10px] text-white">對方</span>'
           : '<span class="px-1.5 py-0.5 rounded bg-[#382d46] text-[10px] text-[#e1d3e6]">系統</span>';
 
         let previewText = m.content;
@@ -1775,7 +1865,7 @@
         ` : '';
 
         return `
-          <div class="bg-[#1a1622] border border-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="bg-[#1e1824] border border-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
               <div class="flex items-center flex-wrap gap-1.5 mb-1">
                 ${senderTag}
@@ -1803,7 +1893,7 @@
     }
 
     // ==========================================
-    // 8. 即時預覽 HTML 渲染引擎（與 Canvas 輸出 100% 同步）
+    // 9. 即時預覽 HTML 渲染引擎
     // ==========================================
     function buildAvatarHTML(isChar, sizePx) {
       const croppedSrc = isChar ? croppedAvatarCache.charAvatar : croppedAvatarCache.myAvatar;
@@ -1815,7 +1905,7 @@
       }
 
       return `
-        <div style="width:${sizePx}px;height:${sizePx}px;min-width:${sizePx}px;min-height:${sizePx}px;border-radius:50%;background:${isChar ? '#ffffff' : '#3f3b54'};display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,0.22);">
+        <div style="width:${sizePx}px;height:${sizePx}px;min-width:${sizePx}px;min-height:${sizePx}px;border-radius:50%;background:${isChar ? '#ffffff' : '#633d4f'};display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,0.22);">
           <svg width="${Math.round(sizePx * 0.46)}" height="${Math.round(sizePx * 0.46)}" viewBox="0 0 24 24" fill="${isChar ? '#6b465c' : '#e5d8eb'}">
             <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
           </svg>
@@ -1823,54 +1913,54 @@
       `;
     }
 
-    function buildAudioWaveformHTML(durationText) {
+    function buildAudioWaveformHTML(durationText, textColor) {
       const heights = [4, 10, 7, 14, 11, 16, 9, 13, 6, 12, 8];
       const bars = heights.map(h =>
-        `<span style="display:inline-block;width:3px;height:${h}px;background:#ffffff;border-radius:2px;"></span>`
+        `<span style="display:inline-block;width:3px;height:${h}px;background:${textColor};border-radius:2px;"></span>`
       ).join('');
       return `
         <div style="display:flex;align-items:center;gap:8px;padding:2px 2px;">
-          <svg width="13" height="14" viewBox="0 0 24 24" fill="#ffffff" style="flex-shrink:0;">
+          <svg width="13" height="14" viewBox="0 0 24 24" fill="${textColor}" style="flex-shrink:0;">
             <polygon points="5,3 20,12 5,21"></polygon>
           </svg>
           <div style="display:flex;align-items:center;gap:2.5px;height:18px;">
             ${bars}
           </div>
-          <span style="font-size:12.5px;font-weight:600;color:#ffffff;margin-left:4px;white-space:nowrap;">${escapeHTML(durationText)}</span>
+          <span style="font-size:12.5px;font-weight:600;color:${textColor};margin-left:4px;white-space:nowrap;">${escapeHTML(durationText)}</span>
         </div>
       `;
     }
 
-    function buildCallIconHTML(callIconType) {
+    function buildCallIconHTML(callIconType, iconColor) {
       if (callIconType === 'none') return '';
       if (callIconType === 'video') {
         return `
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${iconColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
             <path d="${ICON_PATHS.videoRect}"></path>
             <path d="${ICON_PATHS.videoLens}"></path>
           </svg>
         `;
       }
       return `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${iconColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
           <path d="${ICON_PATHS.phoneOutline}"></path>
         </svg>
       `;
     }
 
-    function buildReplyQuoteHTML(replyMsg) {
+    function buildReplyQuoteHTML(replyMsg, bubbleTheme) {
       if (!replyMsg) return '';
       const isReplyTargetChar = replyMsg.sender === 'other';
       const targetName = isReplyTargetChar ? (state.character.name.trim() || '角色暱稱') : '我';
       const summary = getMessageSummaryText(replyMsg);
       return `
-        <div style="display:flex;align-items:center;gap:6px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.22);">
+        <div style="display:flex;align-items:center;gap:6px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid ${bubbleTheme.dividerColor};">
           ${buildAvatarHTML(isReplyTargetChar, 20)}
           <div style="min-width:0;flex:1;">
-            <div style="font-size:10.5px;font-weight:700;color:rgba(255,255,255,0.92);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            <div style="font-size:10.5px;font-weight:700;color:${bubbleTheme.textColor};line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
               ${escapeHTML(targetName)}
             </div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.75);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            <div style="font-size:11px;color:${bubbleTheme.subTextColor};line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
               ${escapeHTML(summary)}
             </div>
           </div>
@@ -1886,17 +1976,21 @@
 
       const charName = state.character.name.trim() || '角色暱稱';
       const charNote = state.character.note.trim();
+
+      const barTheme = getBarThemeTokens(state.appearance.barColor || '#1c1622');
       const noteDisplay = charNote ? escapeHTML(charNote) : '暫無便利貼';
-      const noteColor = charNote ? '#e1d3e6' : '#85748c';
+      const noteColor = charNote ? barTheme.noteText : barTheme.notePlaceholder;
 
       const bgColor = state.appearance.chatBgColor || '#221c2b';
       const bgImg = state.images.bgImage;
       const bgDim = (state.appearance.bgDim || 0) / 100;
       const bgFit = state.appearance.bgFit || 'contain';
-      const otherBubble = state.appearance.otherBubbleColor || '#6d4354';
-      const myBubble = state.appearance.myBubbleColor || '#3f3b54';
+
+      const otherTheme = getBubbleThemeTokens(state.appearance.otherBubbleColor || '#434463');
+      const myTheme = getBubbleThemeTokens(state.appearance.myBubbleColor || '#633d4f');
       const radius = state.appearance.bubbleRadius ?? 16;
       const timestampColor = getAdaptiveTimestampColor();
+      const sysPill = getSystemPillTheme();
 
       let bgLayerHTML = '';
       if (bgImg && bgImg.src) {
@@ -1914,28 +2008,28 @@
         `;
       }
 
-      // 頂部人物資料與便利貼列（使用標準向量 SVG）
+      // 頂部人物資料與便利貼列（自訂背景色 + 自動明暗對比）
       const headerHTML = showHeader ? `
-        <div style="background-color:#191520;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="background-color:${barTheme.barBg};padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid ${barTheme.dividerBorder};">
           <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6c8dc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${barTheme.secondaryColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
               <path d="${ICON_PATHS.backChevron}"></path>
             </svg>
             ${buildAvatarHTML(true, 42)}
             <div style="min-width:0;flex:1;">
-              <div style="color:#ffffff;font-size:14.5px;font-weight:700;line-height:1.25;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              <div style="color:${barTheme.primaryColor};font-size:14.5px;font-weight:700;line-height:1.25;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                 ${escapeHTML(charName)}
               </div>
-              <div style="background-color:#2e2630;border:1px solid #544745;border-radius:7px;padding:3px 9px;font-size:11px;color:${noteColor};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              <div style="background-color:${barTheme.noteBg};border:1px solid ${barTheme.noteBorder};border-radius:7px;padding:3px 9px;font-size:11px;color:${noteColor};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                 ${noteDisplay}
               </div>
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:14px;color:#ffffff;flex-shrink:0;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="${barTheme.primaryColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="${ICON_PATHS.phoneOutline}"></path>
             </svg>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${barTheme.primaryColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="${ICON_PATHS.videoRect}"></path>
               <path d="${ICON_PATHS.videoLens}"></path>
             </svg>
@@ -1947,19 +2041,20 @@
       let messagesHTML = '';
       if (state.messages.length === 0) {
         messagesHTML = `
-          <div style="flex:1;min-height:275px;display:flex;align-items:center;justify-content:center;color:#e7dce9;font-size:13px;letter-spacing:0.04em;opacity:0.9;">
+          <div style="flex:1;min-height:275px;display:flex;align-items:center;justify-content:center;color:${timestampColor};font-size:13px;letter-spacing:0.04em;opacity:0.88;">
             ✦ 開始編寫你們的故事 ✦
           </div>
         `;
       } else {
         let lastDate = '';
+        const pillBorderStyle = sysPill.isLightBg ? `border:1px solid ${sysPill.border};` : '';
         const rows = state.messages.map((msg) => {
           let dateDividerHTML = '';
           if (msg.date && msg.date !== lastDate) {
             lastDate = msg.date;
             dateDividerHTML = `
               <div style="display:flex;justify-content:center;margin:8px 0 12px 0;">
-                <span style="background-color:#36283c;color:#f3e9f5;font-size:11px;font-weight:500;padding:4px 16px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,0.18);">
+                <span style="background-color:${sysPill.bg};color:${sysPill.text};${pillBorderStyle}font-size:11px;font-weight:500;padding:4px 16px;border-radius:999px;backdrop-filter:blur(4px);box-shadow:0 1px 4px rgba(0,0,0,0.12);">
                   ${escapeHTML(msg.date)}
                 </span>
               </div>
@@ -1970,7 +2065,7 @@
             return `
               ${dateDividerHTML}
               <div style="display:flex;justify-content:center;margin:6px 0;">
-                <span style="background-color:rgba(32,24,38,0.86);color:#eee3f1;font-size:11px;padding:4px 13px;border-radius:999px;">
+                <span style="background-color:${sysPill.bg};color:${sysPill.text};${pillBorderStyle}font-size:11px;padding:4px 13px;border-radius:999px;backdrop-filter:blur(4px);box-shadow:0 1px 4px rgba(0,0,0,0.10);">
                   ${escapeHTML(msg.content)}
                 </span>
               </div>
@@ -1978,9 +2073,9 @@
           }
 
           const isMe = msg.sender === 'me';
-          const bubbleBg = isMe ? myBubble : otherBubble;
+          const bubbleTheme = isMe ? myTheme : otherTheme;
           const replyTargetMsg = msg.replyToId ? state.messages.find(x => x.id === msg.replyToId) : null;
-          const replyQuoteHTML = buildReplyQuoteHTML(replyTargetMsg);
+          const replyQuoteHTML = buildReplyQuoteHTML(replyTargetMsg, bubbleTheme);
 
           let bubbleContainerHTML = '';
           if (msg.type === 'image' && msg.imageSrc) {
@@ -1992,7 +2087,7 @@
               `;
             } else {
               bubbleContainerHTML = `
-                <div style="background:${bubbleBg};border-radius:${radius}px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
+                <div style="background:${bubbleTheme.bg};border-radius:${radius}px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
                   ${replyQuoteHTML}
                   <img src="${msg.imageSrc}" alt="圖片" style="max-width:185px;max-height:200px;border-radius:${Math.max(4, radius - 4)}px;object-fit:contain;display:block;" />
                 </div>
@@ -2000,7 +2095,7 @@
             }
           } else if (msg.type === 'video' && msg.imageSrc) {
             bubbleContainerHTML = `
-              <div style="background:${bubbleBg};border-radius:${radius}px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
+              <div style="background:${bubbleTheme.bg};border-radius:${radius}px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
                 ${replyQuoteHTML}
                 <div style="position:relative;display:inline-block;border-radius:${Math.max(4, radius - 4)}px;overflow:hidden;">
                   <img src="${msg.imageSrc}" alt="影片縮圖" style="max-width:185px;max-height:200px;object-fit:contain;display:block;" />
@@ -2016,26 +2111,26 @@
             `;
           } else if (msg.type === 'audio') {
             bubbleContainerHTML = `
-              <div style="background:${bubbleBg};border-radius:${radius}px;padding:9px 13px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
+              <div style="background:${bubbleTheme.bg};border-radius:${radius}px;padding:9px 13px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
                 ${replyQuoteHTML}
-                ${buildAudioWaveformHTML(msg.content || '12"')}
+                ${buildAudioWaveformHTML(msg.content || '12"', bubbleTheme.textColor)}
               </div>
             `;
           } else if (msg.type === 'call') {
             bubbleContainerHTML = `
-              <div style="background:${bubbleBg};border-radius:${radius}px;padding:9px 13px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
+              <div style="background:${bubbleTheme.bg};border-radius:${radius}px;padding:9px 13px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
                 ${replyQuoteHTML}
                 <div style="display:flex;align-items:center;gap:8px;">
-                  ${buildCallIconHTML(msg.callIcon || 'phone')}
-                  <span style="font-size:13.5px;color:#ffffff;font-weight:500;line-height:1.3;">${escapeHTML(msg.content)}</span>
+                  ${buildCallIconHTML(msg.callIcon || 'phone', bubbleTheme.textColor)}
+                  <span style="font-size:13.5px;color:${bubbleTheme.textColor};font-weight:500;line-height:1.3;">${escapeHTML(msg.content)}</span>
                 </div>
               </div>
             `;
           } else {
             bubbleContainerHTML = `
-              <div style="background:${bubbleBg};border-radius:${radius}px;padding:9px 13px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
+              <div style="background:${bubbleTheme.bg};border-radius:${radius}px;padding:9px 13px;box-shadow:0 2px 8px rgba(0,0,0,0.18);">
                 ${replyQuoteHTML}
-                <div style="font-size:13.5px;color:#ffffff;line-height:1.48;word-break:break-word;white-space:pre-wrap;">${escapeHTML(msg.content)}</div>
+                <div style="font-size:13.5px;color:${bubbleTheme.textColor};line-height:1.48;word-break:break-word;white-space:pre-wrap;">${escapeHTML(msg.content)}</div>
               </div>
             `;
           }
@@ -2083,30 +2178,30 @@
         messagesHTML = `<div style="padding:12px 12px 10px 12px;display:flex;flex-direction:column;">${rows}</div>`;
       }
 
-      // 底部輸入列（使用標準向量 SVG）
+      // 底部輸入列（自訂背景色 + 自動明暗對比）
       const footerHTML = showFooter ? `
-        <div style="background-color:#191520;padding:10px 14px;display:flex;align-items:center;gap:11px;border-top:1px solid rgba(255,255,255,0.06);">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;">
+        <div style="background-color:${barTheme.barBg};padding:10px 14px;display:flex;align-items:center;gap:11px;border-top:1px solid ${barTheme.dividerBorder};">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="${barTheme.primaryColor}" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;">
             <path d="${ICON_PATHS.plus}"></path>
           </svg>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="${barTheme.primaryColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
             <path d="${ICON_PATHS.cameraBody}"></path>
             <circle cx="12" cy="13" r="4"></circle>
           </svg>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="${barTheme.primaryColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
             <path d="${ICON_PATHS.micBody}"></path>
             <path d="${ICON_PATHS.micBase}"></path>
           </svg>
-          <div style="flex:1;background-color:#2c2533;border-radius:999px;padding:7px 12px 7px 14px;display:flex;align-items:center;justify-content:space-between;min-width:0;">
-            <span style="color:#8e7e94;font-size:13px;">Message</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c5b7ca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <div style="flex:1;background-color:${barTheme.inputBg};border:1px solid ${barTheme.inputBorder};border-radius:999px;padding:7px 12px 7px 14px;display:flex;align-items:center;justify-content:space-between;min-width:0;">
+            <span style="color:${barTheme.mutedText};font-size:13px;">Message</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${barTheme.secondaryColor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="${ICON_PATHS.smileMouth}"></path>
-              <circle cx="9" cy="9.2" r="1" fill="#c5b7ca" stroke="none"></circle>
-              <circle cx="15" cy="9.2" r="1" fill="#c5b7ca" stroke="none"></circle>
+              <circle cx="9" cy="9.2" r="1" fill="${barTheme.secondaryColor}" stroke="none"></circle>
+              <circle cx="15" cy="9.2" r="1" fill="${barTheme.secondaryColor}" stroke="none"></circle>
             </svg>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" style="flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="${barTheme.primaryColor}" style="flex-shrink:0;">
             <path d="${ICON_PATHS.sendPlane}"></path>
           </svg>
         </div>
@@ -2128,9 +2223,9 @@
     }
 
     // ==========================================
-    // 9. 截圖輸出選單聯動與高畫質 1170px Canvas 匯出引擎
+    // 10. 截圖輸出選單聯動（預設結束訊息為最後一則）與 1170px Canvas 匯出
     // ==========================================
-    function populateExportRangeSelects() {
+    function populateExportRangeSelects(forceDefaultEndToLast = false) {
       const startSel = document.getElementById('export-start-msg');
       const endSel = document.getElementById('export-end-msg');
       if (!startSel || !endSel) return;
@@ -2150,26 +2245,27 @@
         return `#${i + 1} [${who}] ${escapeHTML(snippet)}`;
       };
 
+      const lastIdx = state.messages.length - 1;
       startSel.innerHTML = state.messages.map((m, i) => `<option value="${i}">${formatMsgOption(m, i)}</option>`).join('');
-      const validStart = (!isNaN(prevStart) && prevStart >= 0 && prevStart < state.messages.length) ? prevStart : 0;
+      const validStart = (!isNaN(prevStart) && prevStart >= 0 && prevStart <= lastIdx) ? prevStart : 0;
       startSel.value = String(validStart);
 
       const candidateIndices = [];
-      for (let i = validStart; i < state.messages.length; i++) {
+      for (let i = validStart; i <= lastIdx; i++) {
         candidateIndices.push(i);
       }
 
       endSel.innerHTML = candidateIndices.map((i) => `<option value="${i}">${formatMsgOption(state.messages[i], i)}</option>`).join('');
 
-      if (!isNaN(prevEnd) && prevEnd >= validStart && prevEnd < state.messages.length) {
-        endSel.value = String(prevEnd);
+      if (forceDefaultEndToLast || isNaN(prevEnd) || prevEnd < validStart || prevEnd > lastIdx) {
+        endSel.value = String(lastIdx);
       } else {
-        endSel.value = String(state.messages.length - 1);
+        endSel.value = String(prevEnd);
       }
     }
 
     function onExportStartChange() {
-      populateExportRangeSelects();
+      populateExportRangeSelects(false);
     }
 
     function drawRoundedRectPath(ctx, x, y, w, h, r) {
@@ -2231,7 +2327,7 @@
       if (croppedImgEl) {
         ctx.drawImage(croppedImgEl, cx - radius, cy - radius, radius * 2, radius * 2);
       } else {
-        ctx.fillStyle = isChar ? '#ffffff' : '#3f3b54';
+        ctx.fillStyle = isChar ? '#ffffff' : '#633d4f';
         ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
         const s = radius * 0.48;
@@ -2286,6 +2382,11 @@
             msgImgMap[m.id] = await loadImageElement(m.imageSrc);
           }
         }
+
+        const barTheme = getBarThemeTokens(state.appearance.barColor || '#1c1622');
+        const otherTheme = getBubbleThemeTokens(state.appearance.otherBubbleColor || '#434463');
+        const myTheme = getBubbleThemeTokens(state.appearance.myBubbleColor || '#633d4f');
+        const sysPill = getSystemPillTheme();
 
         const headerH = showHeader ? 66 * S : 0;
         const footerH = showFooter ? 56 * S : 0;
@@ -2466,7 +2567,7 @@
           const absY = headerH + item.y;
 
           if (item.kind === 'empty') {
-            ctx.fillStyle = 'rgba(231, 220, 233, 0.9)';
+            ctx.fillStyle = timestampColor;
             ctx.font = `500 ${13 * S}px "Inter", "Noto Sans TC", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -2480,10 +2581,15 @@
             const pillH = item.h;
             const pillX = (W - pillW) / 2;
             drawRoundedRectPath(ctx, pillX, absY, pillW, pillH, pillH / 2);
-            ctx.fillStyle = '#36283c';
+            ctx.fillStyle = sysPill.bg;
             ctx.fill();
+            if (sysPill.isLightBg) {
+              ctx.strokeStyle = sysPill.border;
+              ctx.lineWidth = 1 * S;
+              ctx.stroke();
+            }
 
-            ctx.fillStyle = '#f3e9f5';
+            ctx.fillStyle = sysPill.text;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(item.text, W / 2, absY + pillH / 2);
@@ -2496,10 +2602,15 @@
             const pillH = item.h;
             const pillX = (W - pillW) / 2;
             drawRoundedRectPath(ctx, pillX, absY, pillW, pillH, pillH / 2);
-            ctx.fillStyle = 'rgba(32, 24, 38, 0.86)';
+            ctx.fillStyle = sysPill.bg;
             ctx.fill();
+            if (sysPill.isLightBg) {
+              ctx.strokeStyle = sysPill.border;
+              ctx.lineWidth = 1 * S;
+              ctx.stroke();
+            }
 
-            ctx.fillStyle = '#eee3f1';
+            ctx.fillStyle = sysPill.text;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(item.text, W / 2, absY + pillH / 2);
@@ -2509,6 +2620,7 @@
           if (item.kind === 'msg') {
             const { msg, boxW, boxH, replyTargetMsg, replyBlockH } = item;
             const isMe = msg.sender === 'me';
+            const bubbleTheme = isMe ? myTheme : otherTheme;
             const avatarR = 16 * S;
             const avatarMargin = 12 * S;
             const gap = 8 * S;
@@ -2531,7 +2643,7 @@
 
             if (!item.isSticker) {
               drawRoundedRectPath(ctx, bubbleX, absY, boxW, boxH, bubbleRadius);
-              ctx.fillStyle = isMe ? state.appearance.myBubbleColor : state.appearance.otherBubbleColor;
+              ctx.fillStyle = bubbleTheme.bg;
               ctx.fill();
             }
 
@@ -2554,17 +2666,17 @@
               const availTextW = boxW - rPadX * 2 - rAvatarR * 2 - 6 * S;
 
               ctx.font = `700 ${10.5 * S}px "Inter", "Noto Sans TC", sans-serif`;
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+              ctx.fillStyle = bubbleTheme.textColor;
               ctx.textAlign = 'left';
               ctx.textBaseline = 'top';
               ctx.fillText(truncateCanvasText(ctx, targetName, availTextW), bubbleX + rPadX + rAvatarR * 2 + 6 * S, rTopY - 1 * S);
 
               ctx.font = `400 ${10.5 * S}px "Inter", "Noto Sans TC", sans-serif`;
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+              ctx.fillStyle = bubbleTheme.subTextColor;
               ctx.fillText(truncateCanvasText(ctx, targetSummary, availTextW), bubbleX + rPadX + rAvatarR * 2 + 6 * S, rTopY + 12 * S);
 
               const divY = absY + replyBlockH + 4 * S;
-              ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+              ctx.strokeStyle = bubbleTheme.dividerColor;
               ctx.lineWidth = 1 * S;
               ctx.beginPath();
               ctx.moveTo(bubbleX + rPadX, divY);
@@ -2608,7 +2720,7 @@
             } else if (msg.type === 'audio') {
               const midY = contentStartY + contentBoxH / 2;
               const playX = bubbleX + 14 * S;
-              ctx.fillStyle = '#ffffff';
+              ctx.fillStyle = bubbleTheme.textColor;
               ctx.beginPath();
               ctx.moveTo(playX, midY - 6 * S);
               ctx.lineTo(playX + 10 * S, midY);
@@ -2629,7 +2741,6 @@
               ctx.textBaseline = 'middle';
               ctx.fillText(msg.content || '12"', playX + 86 * S, midY);
             } else if (msg.type === 'call') {
-              // 使用與頂部右上角完全一致的向量 SVG 路徑繪製通話與視訊圖示
               const iconMode = msg.callIcon || 'phone';
               const midY = contentStartY + contentBoxH / 2;
               let textStartX = bubbleX + 13 * S;
@@ -2637,25 +2748,25 @@
               if (iconMode === 'phone') {
                 const iconSize = 16 * S;
                 drawScaledSvgPath(ctx, ICON_PATHS.phoneOutline, bubbleX + 13 * S, midY - iconSize / 2, iconSize, {
-                  stroke: '#ffffff',
+                  stroke: bubbleTheme.textColor,
                   lineWidth: 2
                 });
                 textStartX = bubbleX + 13 * S + iconSize + 8 * S;
               } else if (iconMode === 'video') {
                 const iconSize = 17 * S;
                 drawScaledSvgPath(ctx, ICON_PATHS.videoRect, bubbleX + 13 * S, midY - iconSize / 2, iconSize, {
-                  stroke: '#ffffff',
+                  stroke: bubbleTheme.textColor,
                   lineWidth: 2
                 });
                 drawScaledSvgPath(ctx, ICON_PATHS.videoLens, bubbleX + 13 * S, midY - iconSize / 2, iconSize, {
-                  stroke: '#ffffff',
+                  stroke: bubbleTheme.textColor,
                   lineWidth: 2
                 });
                 textStartX = bubbleX + 13 * S + iconSize + 8 * S;
               }
 
               ctx.font = `500 ${13.5 * S}px "Inter", "Noto Sans TC", sans-serif`;
-              ctx.fillStyle = '#ffffff';
+              ctx.fillStyle = bubbleTheme.textColor;
               ctx.textAlign = 'left';
               ctx.textBaseline = 'middle';
               ctx.fillText(msg.content, textStartX, midY);
@@ -2663,7 +2774,7 @@
               const fontSize = 14 * S;
               const lineHeight = 21 * S;
               ctx.font = `400 ${fontSize}px "Inter", "Noto Sans TC", sans-serif`;
-              ctx.fillStyle = '#ffffff';
+              ctx.fillStyle = bubbleTheme.textColor;
               ctx.textAlign = 'left';
               ctx.textBaseline = 'middle';
               const totalTextH = item.lines.length * lineHeight;
@@ -2701,21 +2812,20 @@
           }
         }
 
-        // 3. 繪製頂部人物資料與便利貼（與預覽完全一致的向量 SVG 圖示）
+        // 3. 繪製頂部人物資料與便利貼（套用 barTheme 自動對比）
         if (showHeader) {
-          ctx.fillStyle = '#191520';
+          ctx.fillStyle = barTheme.barBg;
           ctx.fillRect(0, 0, W, headerH);
 
-          // 左側返回箭頭 <
           const chevSize = 20 * S;
           drawScaledSvgPath(ctx, ICON_PATHS.backChevron, 12 * S, 33 * S - chevSize / 2, chevSize, {
-            stroke: '#d6c8dc',
+            stroke: barTheme.secondaryColor,
             lineWidth: 2.4
           });
 
           drawCanvasSyncedAvatar(ctx, charAvatarEl, 52 * S, 33 * S, 21 * S, true);
 
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = barTheme.primaryColor;
           ctx.font = `700 ${14.5 * S}px "Inter", "Noto Sans TC", sans-serif`;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'alphabetic';
@@ -2726,115 +2836,112 @@
           const noteBoxW = 212 * S;
           const noteBoxH = 23 * S;
           drawRoundedRectPath(ctx, noteBoxX, noteBoxY, noteBoxW, noteBoxH, 7 * S);
-          ctx.fillStyle = '#2e2630';
+          ctx.fillStyle = barTheme.noteBg;
           ctx.fill();
-          ctx.strokeStyle = '#544745';
+          ctx.strokeStyle = barTheme.noteBorder;
           ctx.lineWidth = 1 * S;
           ctx.stroke();
 
           const noteStr = state.character.note.trim() || '暫無便利貼';
-          ctx.fillStyle = state.character.note.trim() ? '#e1d3e6' : '#85748c';
+          ctx.fillStyle = state.character.note.trim() ? barTheme.noteText : barTheme.notePlaceholder;
           ctx.font = `400 ${11 * S}px "Inter", "Noto Sans TC", sans-serif`;
           ctx.textBaseline = 'middle';
           ctx.fillText(noteStr, noteBoxX + 9 * S, noteBoxY + noteBoxH / 2);
 
-          // 右上角標準電話與視訊圖示（與預覽 100% 相同路徑）
           const phoneSize = 19 * S;
           drawScaledSvgPath(ctx, ICON_PATHS.phoneOutline, W - 67 * S, 33 * S - phoneSize / 2, phoneSize, {
-            stroke: '#ffffff',
+            stroke: barTheme.primaryColor,
             lineWidth: 2
           });
 
           const videoSize = 20 * S;
           drawScaledSvgPath(ctx, ICON_PATHS.videoRect, W - 34 * S, 33 * S - videoSize / 2, videoSize, {
-            stroke: '#ffffff',
+            stroke: barTheme.primaryColor,
             lineWidth: 2
           });
           drawScaledSvgPath(ctx, ICON_PATHS.videoLens, W - 34 * S, 33 * S - videoSize / 2, videoSize, {
-            stroke: '#ffffff',
+            stroke: barTheme.primaryColor,
             lineWidth: 2
           });
         }
 
-        // 4. 繪製底部功能輸入列（與預覽 100% 相同向量 SVG 圖示）
+        // 4. 繪製底部功能輸入列（套用 barTheme 自動對比）
         if (showFooter) {
           const fy = headerH + bodyH;
-          ctx.fillStyle = '#191520';
+          ctx.fillStyle = barTheme.barBg;
           ctx.fillRect(0, fy, W, footerH);
 
           const midY = fy + footerH / 2;
           const iconS = 19 * S;
 
-          // + 圖示
           drawScaledSvgPath(ctx, ICON_PATHS.plus, 14 * S, midY - iconS / 2, iconS, {
-            stroke: '#ffffff',
+            stroke: barTheme.primaryColor,
             lineWidth: 2.2
           });
 
-          // 照相機圖示
           drawScaledSvgPath(ctx, ICON_PATHS.cameraBody, 44 * S, midY - iconS / 2, iconS, {
-            stroke: '#ffffff',
+            stroke: barTheme.primaryColor,
             lineWidth: 2
           });
           ctx.save();
-          ctx.strokeStyle = '#ffffff';
+          ctx.strokeStyle = barTheme.primaryColor;
           ctx.lineWidth = (2 * iconS) / 24;
           ctx.beginPath();
           ctx.arc(44 * S + (12 / 24) * iconS, midY - iconS / 2 + (13 / 24) * iconS, (4 / 24) * iconS, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
 
-          // 麥克風圖示
           drawScaledSvgPath(ctx, ICON_PATHS.micBody, 74 * S, midY - iconS / 2, iconS, {
-            stroke: '#ffffff',
+            stroke: barTheme.primaryColor,
             lineWidth: 2
           });
           drawScaledSvgPath(ctx, ICON_PATHS.micBase, 74 * S, midY - iconS / 2, iconS, {
-            stroke: '#ffffff',
+            stroke: barTheme.primaryColor,
             lineWidth: 2
           });
 
-          // 輸入框 Pill
           const pillX = 104 * S;
           const pillY = fy + 11 * S;
           const pillW = W - 150 * S;
           const pillH = 34 * S;
           drawRoundedRectPath(ctx, pillX, pillY, pillW, pillH, pillH / 2);
-          ctx.fillStyle = '#2c2533';
+          ctx.fillStyle = barTheme.inputBg;
           ctx.fill();
+          if (barTheme.isLight) {
+            ctx.strokeStyle = barTheme.inputBorder;
+            ctx.lineWidth = 1 * S;
+            ctx.stroke();
+          }
 
-          ctx.fillStyle = '#8e7e94';
+          ctx.fillStyle = barTheme.mutedText;
           ctx.font = `400 ${13 * S}px "Inter", sans-serif`;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           ctx.fillText('Message', pillX + 14 * S, midY);
 
-          // 右下輸入框內笑臉圖示（完整雙眼 + 微笑弧線）
           const smileSize = 16 * S;
           const smileLeft = pillX + pillW - 12 * S - smileSize;
           const smileTop = midY - smileSize / 2;
           ctx.save();
-          ctx.strokeStyle = '#c5b7ca';
-          ctx.fillStyle = '#c5b7ca';
+          ctx.strokeStyle = barTheme.secondaryColor;
+          ctx.fillStyle = barTheme.secondaryColor;
           ctx.lineWidth = (1.8 * smileSize) / 24;
           ctx.beginPath();
           ctx.arc(smileLeft + smileSize / 2, midY, (10 / 24) * smileSize, 0, Math.PI * 2);
           ctx.stroke();
-          // 左眼與右眼
           ctx.beginPath();
           ctx.arc(smileLeft + (9 / 24) * smileSize, smileTop + (9.2 / 24) * smileSize, (1.1 / 24) * smileSize, 0, Math.PI * 2);
           ctx.arc(smileLeft + (15 / 24) * smileSize, smileTop + (9.2 / 24) * smileSize, (1.1 / 24) * smileSize, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
           drawScaledSvgPath(ctx, ICON_PATHS.smileMouth, smileLeft, smileTop, smileSize, {
-            stroke: '#c5b7ca',
+            stroke: barTheme.secondaryColor,
             lineWidth: 1.8
           });
 
-          // 右下傳送紙飛機圖示
           const sendSize = 18 * S;
           drawScaledSvgPath(ctx, ICON_PATHS.sendPlane, W - 33 * S, midY - sendSize / 2, sendSize, {
-            fill: '#ffffff'
+            fill: barTheme.primaryColor
           });
         }
 
@@ -2858,7 +2965,7 @@
     }
 
     // ==========================================
-    // 10. 頁面載入啟動
+    // 11. 頁面載入啟動
     // ==========================================
     window.addEventListener('DOMContentLoaded', async () => {
       await refreshAllCroppedAvatars();
@@ -2867,7 +2974,7 @@
       toggleSenderOptionsUI();
       populateReplyTargetSelect();
       renderDialogueList();
-      populateExportRangeSelects();
+      populateExportRangeSelects(true);
       renderChatPreview();
     });
   </script>
