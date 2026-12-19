@@ -19,8 +19,23 @@
       background-color: #1e1824;
       color: #f4ecf6;
       margin: 0;
-      padding: 0;
-      overflow-x: hidden;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 1;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("./watermark.png"); /* 改成你上傳到 GitHub 同層的檔名 */
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(70vw, 70vh);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: -1;
     }
 
     .top-tab-btn {
